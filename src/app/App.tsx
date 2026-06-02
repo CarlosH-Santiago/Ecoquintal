@@ -4,8 +4,16 @@ import {
   Menu, X, Droplets, Filter, Leaf,
   CheckCircle, XCircle, ArrowDown, Sun, Moon,
 } from 'lucide-react';
-import logoImg from '../imports/Design_sem_nome_20260508_193731_0000.png';
+import logoImg from '../imports/logo.png';
 import { EcoQuintalLogo } from './components/EcoQuintalLogo';
+
+// Adicione estes imports junto com os outros lá no topo:
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls, Stage } from '@react-three/drei';
+import { Suspense } from 'react';
+
+// Ajuste o caminho abaixo para onde você salvou o arquivo .tsx gerado pelo gltfjsx
+import { Model as CozinhaEcoquintal } from './components/Cozinha_ecoquintal';
 
 // ─── Brand Palette (invariant across modes) ───────────────────────────────────
 const BLUE       = '#5B9AB8';  // Water Blue   — interaction / CTA
@@ -430,98 +438,87 @@ export default function App() {
             </motion.div>
 
             {/* ── Right: 3D Model Placeholder ── */}
-            <motion.div
-              className="relative"
-              initial={{ opacity: 0, scale: 0.93 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.25 }}
-            >
-              {/* Ambient glow behind card */}
-              {isDark && (
-                <div
-                  className="absolute inset-0 rounded-3xl blur-3xl opacity-20 pointer-events-none"
-                  style={{ background: `radial-gradient(ellipse at center, ${BLUE} 0%, transparent 70%)` }}
-                />
-              )}
+{/* ── Right: 3D Model Placeholder ── */}
+<motion.div
+  className="relative"
+  initial={{ opacity: 0, scale: 0.93 }}
+  animate={{ opacity: 1, scale: 1 }}
+  transition={{ duration: 0.8, delay: 0.25 }}
+>
+  {/* Ambient glow behind card */}
+  {isDark && (
+    <div
+      className="absolute inset-0 rounded-3xl blur-3xl opacity-20 pointer-events-none"
+      style={{ background: `radial-gradient(ellipse at center, ${BLUE} 0%, transparent 70%)` }}
+    />
+  )}
 
-              <div
-                className="relative w-full min-h-[440px] lg:min-h-[520px] rounded-3xl flex flex-col items-center justify-center p-10 text-center overflow-hidden"
-                style={{
-                  background: t.ph3dBg,
-                  border: `1px solid ${t.ph3dBorder}`,
-                  backdropFilter: isDark ? t.blur : 'none',
-                  WebkitBackdropFilter: isDark ? t.blur : 'none',
-                  boxShadow: t.ph3dBoxShadow,
-                }}
-              >
-                {/* Corner accents */}
-                {(['tl','tr','bl','br'] as const).map((pos) => (
-                  <div
-                    key={pos}
-                    className={`absolute ${pos.includes('t') ? 'top-0' : 'bottom-0'} ${pos.includes('l') ? 'left-0' : 'right-0'} w-14 h-14`}
-                    style={{
-                      borderTop:    pos.includes('t') ? `2px solid ${t.ph3dCornerA}` : undefined,
-                      borderBottom: pos.includes('b') ? `2px solid ${t.ph3dCornerB}` : undefined,
-                      borderLeft:   pos.includes('l') ? `2px solid ${pos.includes('t') ? t.ph3dCornerA : t.ph3dCornerB}` : undefined,
-                      borderRight:  pos.includes('r') ? `2px solid ${pos.includes('t') ? t.ph3dCornerA : t.ph3dCornerB}` : undefined,
-                      borderRadius: pos === 'tl' ? '1.5rem 0 0 0' : pos === 'tr' ? '0 1.5rem 0 0' : pos === 'bl' ? '0 0 0 1.5rem' : '0 0 1.5rem 0',
-                    }}
-                  />
-                ))}
+  <div
+    className="relative w-full min-h-[440px] lg:min-h-[520px] rounded-3xl overflow-hidden"
+    style={{
+      background: t.ph3dBg,
+      border: `1px solid ${t.ph3dBorder}`,
+      backdropFilter: isDark ? t.blur : 'none',
+      WebkitBackdropFilter: isDark ? t.blur : 'none',
+      boxShadow: t.ph3dBoxShadow,
+    }}
+  >
+    {/* Corner accents (Mantidos pelo design!) */}
+    {(['tl','tr','bl','br'] as const).map((pos) => (
+      <div
+        key={pos}
+        className={`absolute z-20 pointer-events-none ${pos.includes('t') ? 'top-0' : 'bottom-0'} ${pos.includes('l') ? 'left-0' : 'right-0'} w-14 h-14`}
+        style={{
+          borderTop:    pos.includes('t') ? `2px solid ${t.ph3dCornerA}` : undefined,
+          borderBottom: pos.includes('b') ? `2px solid ${t.ph3dCornerB}` : undefined,
+          borderLeft:   pos.includes('l') ? `2px solid ${pos.includes('t') ? t.ph3dCornerA : t.ph3dCornerB}` : undefined,
+          borderRight:  pos.includes('r') ? `2px solid ${pos.includes('t') ? t.ph3dCornerA : t.ph3dCornerB}` : undefined,
+          borderRadius: pos === 'tl' ? '1.5rem 0 0 0' : pos === 'tr' ? '0 1.5rem 0 0' : pos === 'bl' ? '0 0 0 1.5rem' : '0 0 1.5rem 0',
+        }}
+      />
+    ))}
 
-                {/* Pulsing ring + icon */}
-                <div className="relative mb-8">
-                  <motion.div
-                    className="absolute rounded-full border opacity-15"
-                    style={{ inset: '-2.5rem', borderColor: BLUE }}
-                    animate={{ scale: [1, 1.12, 1], opacity: [0.15, 0.05, 0.15] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                  />
-                  <motion.div
-                    className="absolute rounded-full border opacity-22"
-                    style={{ inset: '-1.2rem', borderColor: BLUE }}
-                    animate={{ scale: [1, 1.06, 1], opacity: [0.22, 0.08, 0.22] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                  />
-                  <div
-                    className="relative w-20 h-20 rounded-2xl flex items-center justify-center"
-                    style={{ background: `${BLUE}12`, border: `1px solid ${BLUE}2E` }}
-                  >
-                    {/* Wireframe house icon */}
-                    <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
-                      <path d="M22 6 L38 18 L38 38 L6 38 L6 18 Z" stroke={BLUE} strokeWidth="1.8" fill={`${BLUE}10`} />
-                      <path d="M14 38 L14 26 L22 26 L22 38" stroke={BLUE} strokeWidth="1.5" fill={`${BLUE}0A`} />
-                      <path d="M28 38 L28 28 L36 28 L36 38" stroke={BLUE} strokeWidth="1.5" fill={`${BLUE}0A`} />
-                      <line x1="22" y1="6" x2="22" y2="38" stroke={BLUE} strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <circle cx="22" cy="20" r="3" fill={BLUE} opacity="0.7" />
-                    </svg>
-                  </div>
-                </div>
+    {/* 🔴 AQUI ENTRA A SUA COZINHA 3D 🔴 */}
+    <div className="absolute inset-0 z-10 cursor-grab active:cursor-grabbing">
+      <Canvas camera={{ position: [5, 5, 5], fov: 45 }}>
+        {/* Iluminação base */}
+        <ambientLight intensity={0.7} />
+        <directionalLight position={[10, 10, 5]} intensity={1.5} castShadow />
+        
+        {/* Suspense para não quebrar o React enquanto carrega o modelo */}
+        <Suspense fallback={null}>
+          <Stage environment="city" intensity={0.6}>
+            <CozinhaEcoquintal position={[0, 0, 0]} />
+          </Stage>
+        </Suspense>
 
-                <p className="font-black text-xl mb-2" style={{ color: isDark ? `${BLUE}CC` : BLUE_D, fontFamily: "'Poppins', sans-serif" }}>
-                  Modelo 3D Interativo
-                </p>
-                <p className="text-sm max-w-xs leading-relaxed" style={{ color: t.textSubtle, fontFamily: "'Inter', sans-serif" }}>
-                  Inserir Modelo 3D Interativo da Casa Aqui
-                </p>
+        {/* Controles para o usuário girar a maquete */}
+        <OrbitControls 
+          enableZoom={true} 
+          autoRotate={true}         // Gira bem devagar automaticamente
+          autoRotateSpeed={0.8} 
+          maxPolarAngle={Math.PI / 2.1} 
+        />
+      </Canvas>
+    </div>
 
-                {/* Floating micro-particles */}
-                {[...Array(6)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute w-1 h-1 rounded-full"
-                    style={{
-                      background: i % 2 === 0 ? BLUE : GREEN,
-                      left: `${12 + i * 14}%`,
-                      top: `${18 + (i % 3) * 22}%`,
-                      opacity: isDark ? 0.6 : 0.35,
-                    }}
-                    animate={{ y: [-5, 5, -5], opacity: [0.3, 0.7, 0.3] }}
-                    transition={{ duration: 2.5 + i * 0.4, repeat: Infinity, delay: i * 0.3 }}
-                  />
-                ))}
-              </div>
-            </motion.div>
+    {/* Floating micro-particles (Mantidas no fundo do 3D!) */}
+    {[...Array(6)].map((_, i) => (
+      <motion.div
+        key={i}
+        className="absolute w-1 h-1 rounded-full z-0"
+        style={{
+          background: i % 2 === 0 ? BLUE : GREEN,
+          left: `${12 + i * 14}%`,
+          top: `${18 + (i % 3) * 22}%`,
+          opacity: isDark ? 0.6 : 0.35,
+        }}
+        animate={{ y: [-5, 5, -5], opacity: [0.3, 0.7, 0.3] }}
+        transition={{ duration: 2.5 + i * 0.4, repeat: Infinity, delay: i * 0.3 }}
+      />
+    ))}
+  </div>
+</motion.div>
           </div>
         </div>
       </section>
