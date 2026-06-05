@@ -221,9 +221,9 @@ const teamMembers = [
     { short: 'Gustavo Nonato',  full: 'Gustavo Bezerra Nonato', img: '/imgs/gustavo.jpeg' },
     { short: 'Hudnei Santana',  full: 'Hudnei Sued Passos Santana', img: '/imgs/hudnei.jpg' },
     { short: 'Izabelle Barros', full: 'Izabelle Araujo Barros', img: '/imgs/izabelle.png' },
-    { short: 'João Victor',     full: 'João Victor Silva dos Santos', img: '' },
-    { short: 'Taíssa Gusmão',   full: 'Taíssa das Virgens Moreira Gusmão', img: '' },
-    { short: 'Luan Antunes',    full: 'Luan Antunes Brito Silva', img: '' },
+    { short: 'João Victor',     full: 'João Victor Silva dos Santos', img: '/imgs/joao_victor.jpeg' },
+    { short: 'Taíssa Gusmão',   full: 'Taíssa das Virgens Moreira Gusmão', img: '/imgs/taissa.jpeg' },
+    { short: 'Luan Antunes',    full: 'Luan Antunes Brito Silva', img: '/imgs/luan.jpeg' },
   ];
 
   const teatcher = [
