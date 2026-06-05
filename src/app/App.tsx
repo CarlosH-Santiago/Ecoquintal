@@ -277,7 +277,7 @@ const teamMembers = [
               <img
                 src={logoImg}
                 alt="EcoQuintal — Reúso de Água Doméstica"
-                className="h-11 w-auto object-contain"
+                className="h-20 w-auto object-contain"
                 style={{ filter: isDark ? 'brightness(1)' : 'none' }}
               />
             </motion.div>
@@ -989,7 +989,7 @@ const teamMembers = [
               <img
                 src={logoImg}
                 alt="EcoQuintal"
-                className="h-20 w-auto object-contain"
+                className="h-30 w-auto object-contain"
                 style={{ opacity: isDark ? 0.9 : 0.85, filter: isDark ? 'brightness(1.05)' : 'none' }}
               />
               <div className="h-px w-16 opacity-50" style={{ background: `linear-gradient(to left, transparent, ${GREEN})` }} />
