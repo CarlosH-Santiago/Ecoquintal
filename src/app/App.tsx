@@ -213,14 +213,14 @@ export default function App() {
     },
   ];
 
-  const teamMembers = [
-    { short: 'Carlos Henrique', full: 'Carlos Henrique de Souza Santana Santiago', img: 'public/imgs/carlos.jpg' },
-    { short: 'Cauane Teles',    full: 'Cauane de Almeida Teles', img: 'public/imgs/cauane.jpeg' },
-    { short: 'Náthale Lima',    full: 'Náthale Beatriz Souza Lima', img: 'public/imgs/nathane.jpg' },
-    { short: 'Emerson Lucas',   full: 'Emerson Lucas Sacramento Lima', img: 'public/imgs/emerson_lucas.jpeg' },
-    { short: 'Gustavo Nonato',  full: 'Gustavo Bezerra Nonato', img: 'public/imgs/gustavo.jpeg' },
-    { short: 'Hudnei Santana',  full: 'Hudnei Sued Passos Santana', img: 'public/imgs/hudnei.jpg' },
-    { short: 'Izabelle Barros', full: 'Izabelle Araujo Barros', img: 'public/imgs/izabelle.png' },
+const teamMembers = [
+    { short: 'Carlos Henrique', full: 'Carlos Henrique de Souza Santana Santiago', img: '/imgs/carlos.jpg' },
+    { short: 'Cauane Teles',    full: 'Cauane de Almeida Teles', img: '/imgs/cauane.jpeg' },
+    { short: 'Náthale Lima',    full: 'Náthale Beatriz Souza Lima', img: '/imgs/nathane.jpg' },
+    { short: 'Emerson Lucas',   full: 'Emerson Lucas Sacramento Lima', img: '/imgs/emerson_lucas.jpeg' },
+    { short: 'Gustavo Nonato',  full: 'Gustavo Bezerra Nonato', img: '/imgs/gustavo.jpeg' },
+    { short: 'Hudnei Santana',  full: 'Hudnei Sued Passos Santana', img: '/imgs/hudnei.jpg' },
+    { short: 'Izabelle Barros', full: 'Izabelle Araujo Barros', img: '/imgs/izabelle.png' },
     { short: 'João Victor',     full: 'João Victor Silva dos Santos', img: '' },
     { short: 'Taíssa Gusmão',   full: 'Taíssa das Virgens Moreira Gusmão', img: '' },
     { short: 'Luan Antunes',    full: 'Luan Antunes Brito Silva', img: '' },
