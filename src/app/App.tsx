@@ -12,9 +12,8 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Stage } from '@react-three/drei';
 import { Suspense } from 'react';
 
-// Ajuste o caminho abaixo para onde você salvou o arquivo .tsx gerado pelo gltfjsx
-import { Model as CozinhaEcoquintal } from './components/Cozinha_ecoquintal';
-
+import CozinhaEcoquintal from './components/Cozinha_ecoquintal';
+import FiltroCorte from './components/Sistema_ecoquintal';
 // ─── Brand Palette (invariant across modes) ───────────────────────────────────
 const BLUE       = '#5B9AB8';  // Water Blue   — interaction / CTA
 const BLUE_D     = '#4A7A94';  // Water Blue dark — hover gradient
@@ -212,6 +211,23 @@ export default function App() {
       desc: 'Direcionamento da água limpa por gravidade diretamente para a raiz do pomar, sem necessidade de bomba.',
       detail: 'Plantas ideais: Bananeiras, mamoeiros, hortaliças',
     },
+  ];
+
+  const teamMembers = [
+    { short: 'Carlos Henrique', full: 'Carlos Henrique de Souza Santana Santiago', img: 'public/imgs/carlos.jpg' },
+    { short: 'Cauane Teles',    full: 'Cauane de Almeida Teles', img: 'public/imgs/cauane.jpeg' },
+    { short: 'Náthale Lima',    full: 'Náthale Beatriz Souza Lima', img: 'public/imgs/nathane.jpg' },
+    { short: 'Emerson Lucas',   full: 'Emerson Lucas Sacramento Lima', img: 'public/imgs/emerson_lucas.jpeg' },
+    { short: 'Gustavo Nonato',  full: 'Gustavo Bezerra Nonato', img: 'public/imgs/gustavo.jpeg' },
+    { short: 'Hudnei Santana',  full: 'Hudnei Sued Passos Santana', img: 'public/imgs/hudnei.jpg' },
+    { short: 'Izabelle Barros', full: 'Izabelle Araujo Barros', img: 'public/imgs/izabelle.png' },
+    { short: 'João Victor',     full: 'João Victor Silva dos Santos', img: '' },
+    { short: 'Taíssa Gusmão',   full: 'Taíssa das Virgens Moreira Gusmão', img: '' },
+    { short: 'Luan Antunes',    full: 'Luan Antunes Brito Silva', img: '' },
+  ];
+
+  const teatcher = [
+        { short: 'Vinicius', full: 'Vinicius Ferreira De Sa', img: '' }
   ];
 
   const safeProducts  = ['Sabonetes neutros em barra', 'Xampus sem sal', 'Condicionadores leves'];
@@ -438,14 +454,12 @@ export default function App() {
             </motion.div>
 
             {/* ── Right: 3D Model Placeholder ── */}
-{/* ── Right: 3D Model Placeholder ── */}
 <motion.div
   className="relative"
   initial={{ opacity: 0, scale: 0.93 }}
   animate={{ opacity: 1, scale: 1 }}
   transition={{ duration: 0.8, delay: 0.25 }}
 >
-  {/* Ambient glow behind card */}
   {isDark && (
     <div
       className="absolute inset-0 rounded-3xl blur-3xl opacity-20 pointer-events-none"
@@ -463,7 +477,7 @@ export default function App() {
       boxShadow: t.ph3dBoxShadow,
     }}
   >
-    {/* Corner accents (Mantidos pelo design!) */}
+    {/* Cantos decorativos mantidos do design */}
     {(['tl','tr','bl','br'] as const).map((pos) => (
       <div
         key={pos}
@@ -478,31 +492,27 @@ export default function App() {
       />
     ))}
 
-    {/* 🔴 AQUI ENTRA A SUA COZINHA 3D 🔴 */}
+    {/* O MOTOR 3D DA COZINHA */}
     <div className="absolute inset-0 z-10 cursor-grab active:cursor-grabbing">
-      <Canvas camera={{ position: [5, 5, 5], fov: 45 }}>
-        {/* Iluminação base */}
-        <ambientLight intensity={0.7} />
+      <Canvas camera={{ position: [6, 4, 8], fov: 45 }}> 
+        <ambientLight intensity={0.8} />
         <directionalLight position={[10, 10, 5]} intensity={1.5} castShadow />
-        
-        {/* Suspense para não quebrar o React enquanto carrega o modelo */}
         <Suspense fallback={null}>
-          <Stage environment="city" intensity={0.6}>
+          <Stage environment="city" intensity={0.5}>
             <CozinhaEcoquintal position={[0, 0, 0]} />
           </Stage>
         </Suspense>
 
-        {/* Controles para o usuário girar a maquete */}
         <OrbitControls 
           enableZoom={true} 
-          autoRotate={true}         // Gira bem devagar automaticamente
-          autoRotateSpeed={0.8} 
+          autoRotate={true}         
+          autoRotateSpeed={0.5} // Rotação bem suave para o ecrã inicial
           maxPolarAngle={Math.PI / 2.1} 
         />
       </Canvas>
     </div>
 
-    {/* Floating micro-particles (Mantidas no fundo do 3D!) */}
+    {/* Partículas flutuantes (atrás do modelo 3D) */}
     {[...Array(6)].map((_, i) => (
       <motion.div
         key={i}
@@ -519,6 +529,8 @@ export default function App() {
     ))}
   </div>
 </motion.div>
+
+
           </div>
         </div>
       </section>
@@ -703,7 +715,7 @@ export default function App() {
               )}
 
               <div
-                className="relative w-full min-h-[500px] rounded-3xl flex flex-col items-center justify-center p-10 text-center overflow-hidden"
+                className="relative w-full min-h-[500px] rounded-3xl overflow-hidden"
                 style={{
                   background: isDark
                     ? 'linear-gradient(160deg, rgba(122,154,62,0.07) 0%, rgba(91,154,184,0.04) 50%, rgba(255,255,255,0.02) 100%)'
@@ -714,53 +726,33 @@ export default function App() {
                   boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 60px rgba(0,0,0,0.4)' : '0 4px 32px rgba(0,0,0,0.07)',
                 }}
               >
-                {/* Corner accents */}
-                <div className="absolute top-0 left-0 w-14 h-14 border-t-2 border-l-2 rounded-tl-3xl" style={{ borderColor: `${GREEN}40` }} />
-                <div className="absolute top-0 right-0 w-14 h-14 border-t-2 border-r-2 rounded-tr-3xl" style={{ borderColor: `${GREEN}40` }} />
-                <div className="absolute bottom-0 left-0 w-14 h-14 border-b-2 border-l-2 rounded-bl-3xl" style={{ borderColor: `${BLUE}30` }} />
-                <div className="absolute bottom-0 right-0 w-14 h-14 border-b-2 border-r-2 rounded-br-3xl" style={{ borderColor: `${BLUE}30` }} />
+                {/* Cantos decorativos */}
+                <div className="absolute top-0 left-0 w-14 h-14 border-t-2 border-l-2 rounded-tl-3xl pointer-events-none z-20" style={{ borderColor: `${GREEN}40` }} />
+                <div className="absolute top-0 right-0 w-14 h-14 border-t-2 border-r-2 rounded-tr-3xl pointer-events-none z-20" style={{ borderColor: `${GREEN}40` }} />
+                <div className="absolute bottom-0 left-0 w-14 h-14 border-b-2 border-l-2 rounded-bl-3xl pointer-events-none z-20" style={{ borderColor: `${BLUE}30` }} />
+                <div className="absolute bottom-0 right-0 w-14 h-14 border-b-2 border-r-2 rounded-br-3xl pointer-events-none z-20" style={{ borderColor: `${BLUE}30` }} />
 
-                {/* Animated rotating rings */}
-                <div className="relative mb-8">
-                  <motion.div
-                    className="absolute rounded-full border border-dashed opacity-12"
-                    style={{ inset: '-3rem', borderColor: GREEN }}
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-                  />
-                  <motion.div
-                    className="absolute rounded-full border opacity-15"
-                    style={{ inset: '-1.6rem', borderColor: GREEN }}
-                    animate={{ rotate: -360 }}
-                    transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
-                  />
-                  <div
-                    className="relative w-24 h-24 rounded-2xl flex items-center justify-center"
-                    style={{ background: `${GREEN}10`, border: `1px solid ${GREEN}28` }}
-                  >
-                    {/* Exploded cylinder layers SVG */}
-                    <svg width="52" height="62" viewBox="0 0 52 62" fill="none">
-                      <ellipse cx="26" cy="10" rx="20" ry="6" stroke={GREEN} strokeWidth="1.5" fill={`${GREEN}10`} />
-                      <line x1="6"  y1="10" x2="6"  y2="24" stroke={GREEN} strokeWidth="1.5" opacity="0.6" />
-                      <line x1="46" y1="10" x2="46" y2="24" stroke={GREEN} strokeWidth="1.5" opacity="0.6" />
-                      <ellipse cx="26" cy="24" rx="20" ry="6" stroke={BLUE}  strokeWidth="1.5" fill={`${BLUE}10`} />
-                      <line x1="6"  y1="24" x2="6"  y2="38" stroke={BLUE}  strokeWidth="1.5" opacity="0.6" />
-                      <line x1="46" y1="24" x2="46" y2="38" stroke={BLUE}  strokeWidth="1.5" opacity="0.6" />
-                      <ellipse cx="26" cy="38" rx="20" ry="6" stroke={GOLD}  strokeWidth="1.5" fill={`${GOLD}10`} />
-                      <line x1="26" y1="16" x2="26" y2="22" stroke="#fff" strokeWidth="1" strokeDasharray="2 2" opacity="0.18" />
-                      <line x1="26" y1="30" x2="26" y2="36" stroke="#fff" strokeWidth="1" strokeDasharray="2 2" opacity="0.18" />
-                    </svg>
-                  </div>
+                {/* O MOTOR 3D DO SISTEMA CORTADO */}
+                <div className="absolute inset-0 z-10 cursor-grab active:cursor-grabbing">
+                  <Canvas camera={{ position: [3, 2, 4], fov: 45 }}>
+                    <ambientLight intensity={0.8} />
+                    <directionalLight position={[10, 10, 5]} intensity={1.5} castShadow />
+                    <Suspense fallback={null}>
+                      <Stage environment="city" intensity={0.6}>
+                        <FiltroCorte position={[0, 0, 0]} />
+                      </Stage>
+                    </Suspense>
+
+                    <OrbitControls 
+                      enableZoom={true} 
+                      autoRotate={true} 
+                      autoRotateSpeed={1.2} // Gira um pouco mais rápido para revelar o interior dinamicamente
+                      maxPolarAngle={Math.PI / 1.8} 
+                    />
+                  </Canvas>
                 </div>
 
-                <p className="font-black text-xl mb-2" style={{ color: isDark ? `${GREEN}CC` : GREEN_D, fontFamily: "'Poppins', sans-serif" }}>
-                  Visão Explodida do Filtro
-                </p>
-                <p className="text-sm max-w-xs leading-relaxed" style={{ color: t.textSubtle, fontFamily: "'Inter', sans-serif" }}>
-                  Inserir Modelo 3D: Visão Explodida do Filtro Aqui
-                </p>
-
-                {/* Layer labels */}
+                {/* Etiquetas do Design (Flutuam sobre o 3D) */}
                 {[
                   { label: 'Areia Fina', color: GREEN,  top: '28%' },
                   { label: 'Tela Nylon', color: BLUE,   top: '48%' },
@@ -768,13 +760,14 @@ export default function App() {
                 ].map((tag) => (
                   <div
                     key={tag.label}
-                    className="absolute right-7 text-xs px-2.5 py-1 rounded-full"
+                    className="absolute right-7 text-xs px-2.5 py-1 rounded-full z-20 pointer-events-none"
                     style={{
                       top: tag.top,
-                      color: isDark ? tag.color : tag.color,
+                      color: tag.color,
                       background: `${tag.color}12`,
                       border: `1px solid ${tag.color}28`,
                       fontFamily: "'Inter', sans-serif",
+                      backdropFilter: 'blur(4px)'
                     }}
                   >
                     {tag.label}
@@ -966,72 +959,153 @@ export default function App() {
           FOOTER
       ════════════════════════════════════════════════════════════════════ */}
       <footer
-        className="mt-16 py-20 px-6 lg:px-16"
+        className="mt-16 py-20 overflow-hidden relative"
         style={{
           borderTop: `1px solid ${t.footerBorder}`,
           background: t.footerBg,
           transition: 'background 0.35s ease, border-color 0.35s ease',
         }}
       >
-        <div className="container mx-auto">
-          <div className="flex flex-col items-center text-center space-y-8">
+        {/* CSS injetado direto no componente para a animação do carrossel funcionar sem mexer no tailwind.config */}
+        <style>{`
+          @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+          }
+          .animate-marquee {
+            animation: marquee 35s linear infinite;
+          }
+          .animate-marquee:hover {
+            animation-play-state: paused;
+          }
+        `}</style>
 
-            {/* Logo — centered, larger for impact */}
+        <div className="container mx-auto px-6 lg:px-16 mb-16">
+          <div className="flex flex-col items-center text-center space-y-8">
+            
+            {/* Logo */}
             <div className="flex items-center gap-5">
               <div className="h-px w-16 opacity-50" style={{ background: `linear-gradient(to right, transparent, ${BLUE})` }} />
               <img
                 src={logoImg}
                 alt="EcoQuintal"
                 className="h-20 w-auto object-contain"
-                style={{
-                  opacity: isDark ? 0.9 : 0.85,
-                  filter: isDark ? 'brightness(1.05)' : 'none',
-                }}
+                style={{ opacity: isDark ? 0.9 : 0.85, filter: isDark ? 'brightness(1.05)' : 'none' }}
               />
               <div className="h-px w-16 opacity-50" style={{ background: `linear-gradient(to left, transparent, ${GREEN})` }} />
             </div>
 
-            {/* Also show SVG vector logo as a subtle "built in code" badge */}
             <div className="opacity-30">
               <EcoQuintalLogo variant="mark" height={28} />
             </div>
 
-            {/* Project description */}
             <p className="text-sm max-w-md leading-relaxed" style={{ color: t.textMuted, fontFamily: "'Inter', sans-serif" }}>
               Projeto Interprofissional — Sistemas de Informação &amp; Administração
             </p>
 
-            {/* Team list */}
-            <div className="max-w-3xl mx-auto">
-              <p
-                className="text-xs uppercase tracking-widest mb-4"
-                style={{ color: isDark ? 'rgba(91,154,184,0.45)' : 'rgba(74,122,148,0.50)', fontFamily: "'Inter', sans-serif" }}
+            {/* Destaque do Professor */}
+            <div className="pt-8 w-full max-w-md flex flex-col items-center">
+              <div 
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] tracking-widest uppercase mb-4"
+                style={{ background: t.badgeGreenBg, color: t.badgeGreenColor, border: `1px solid ${t.badgeGreenBorder}` }}
               >
-                Equipe
-              </p>
-              <p
-                className="text-sm leading-8"
-                style={{ color: t.teamColor, fontFamily: "'Inter', sans-serif" }}
-              >
-                Carlos Henrique de Souza Santana Santiago&ensp;·&ensp;
-                Cauane de Almeida Teles&ensp;·&ensp;
-                Náthale Beatriz Souza Lima&ensp;·&ensp;
-                Emerson Lucas Sacramento Lima&ensp;·&ensp;
-                Gustavo Bezerra Nonato&ensp;·&ensp;
-                Hudnei Sued Passos Santana&ensp;·&ensp;
-                Izabelle Araujo Barros&ensp;·&ensp;
-                João Victor Silva dos Santos&ensp;·&ensp;
-                Taíssa das Virgens Moreira Gusmão&ensp;·&ensp;
-                Luan Antunes Brito Silva
-              </p>
+                Professor Orientador
+              </div>
+              
+              {teatcher.map((prof, idx) => (
+                <div key={idx} className="flex items-center gap-4 p-4 rounded-2xl transition-all" style={{ background: t.cardBg, border: `1px solid ${t.cardBorder}` }}>
+                  <div className="w-14 h-14 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0" style={{ background: `${GREEN}22`, border: `1px solid ${GREEN}40` }}>
+                    {prof.img ? (
+                      <img src={prof.img} alt={prof.short} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="font-bold text-lg" style={{ color: t.accentGreen, fontFamily: "'Poppins', sans-serif" }}>
+                        {prof.short.charAt(0)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-left">
+                    <h4 className="font-bold text-lg" style={{ color: t.text, fontFamily: "'Poppins', sans-serif" }}>{prof.short}</h4>
+                    <p className="text-xs" style={{ color: t.textSubtle, fontFamily: "'Inter', sans-serif" }}>{prof.full}</p>
+                  </div>
+                </div>
+              ))}
             </div>
 
-            {/* Divider + copyright */}
-            <div className="w-28 h-px" style={{ background: t.divider }} />
-            <p className="text-xs" style={{ color: t.textSubtle, fontFamily: "'Inter', sans-serif" }}>
-              © 2026 EcoQuintal · Tecnologia Verde para o Futuro Sustentável
+            <div className="w-28 h-px mt-4" style={{ background: t.divider }} />
+          </div>
+        </div>
+
+        {/* Seção da Equipe com Carrossel Infinito */}
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-8">
+            <p className="text-xs uppercase tracking-widest" style={{ color: isDark ? 'rgba(91,154,184,0.45)' : 'rgba(74,122,148,0.50)', fontFamily: "'Inter', sans-serif" }}>
+              Equipe Desenvolvedora
+            </p>
+            <p className="text-sm mt-1 font-medium" style={{ color: t.accentBlue, fontFamily: "'Inter', sans-serif" }}>
+              {teamMembers.length} Integrantes
             </p>
           </div>
+
+          {/* Wrapper do Marquee com fade nas bordas */}
+          <div 
+            className="relative flex overflow-hidden w-full py-4"
+            style={{ WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)', maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)' }}
+          >
+            {/* Duplicamos o array de membros para criar a ilusão de rolagem infinita sem cortes.
+              A animação translada -50%, o que equivale exatamente a uma lista inteira.
+            */}
+            <div className="flex gap-6 w-max animate-marquee cursor-default">
+              {[...teamMembers, ...teamMembers].map((member, idx) => (
+                <div 
+                  key={`${member.short}-${idx}`}
+                  className="flex items-center gap-3 p-3 rounded-2xl transition-all duration-300 w-64 flex-shrink-0"
+                  style={{ background: t.cardBg, border: `1px solid ${t.cardBorder}` }}
+                  onMouseEnter={(e) => {
+                    const el = e.currentTarget as HTMLDivElement;
+                    el.style.borderColor = t.cardBorderHover;
+                    el.style.transform = 'translateY(-2px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    const el = e.currentTarget as HTMLDivElement;
+                    el.style.borderColor = t.cardBorder;
+                    el.style.transform = 'translateY(0)';
+                  }}
+                >
+                  {/* Avatar */}
+                  <div 
+                    className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0"
+                    style={{ background: `${BLUE}15`, border: `1px solid ${BLUE}30` }}
+                  >
+                    {member.img ? (
+                      <img src={member.img} alt={member.short} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="font-bold text-sm tracking-wide" style={{ color: t.accentBlue, fontFamily: "'Poppins', sans-serif" }}>
+                        {/* Pega as iniciais. Ex: "Carlos Henrique" -> "CH" */}
+                        {member.short.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
+                      </span>
+                    )}
+                  </div>
+                  
+                  {/* Textos */}
+                  <div className="flex-1 min-w-0 text-left">
+                    <p className="text-sm font-bold truncate" style={{ color: t.text, fontFamily: "'Inter', sans-serif" }}>
+                      {member.short}
+                    </p>
+                    <p className="text-[10px] truncate" style={{ color: t.textSubtle, fontFamily: "'Inter', sans-serif" }}>
+                      {member.full}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Copyright */}
+        <div className="container mx-auto px-6 mt-16 text-center">
+          <p className="text-xs" style={{ color: t.textSubtle, fontFamily: "'Inter', sans-serif" }}>
+            © 2026 EcoQuintal · Tecnologia Verde para o Futuro Sustentável
+          </p>
         </div>
       </footer>
     </div>
