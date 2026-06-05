@@ -227,7 +227,7 @@ const teamMembers = [
   ];
 
   const teatcher = [
-        { short: 'Vinicius', full: 'Vinicius Ferreira De Sa', img: '' }
+        { short: 'Vinicius', full: 'Vinicius Ferreira De Sa', img: '/imgs/professor_vinicius.png' }
   ];
 
   const safeProducts  = ['Sabonetes neutros em barra', 'Xampus sem sal', 'Condicionadores leves'];
