@@ -186,10 +186,10 @@ export default function App() {
     setMobileMenuOpen(false);
   };
 
-  const metrics = [
-    { value: '90L',  label: 'economizados por dia',          sub: 'em média por residência',           color: BLUE,  glowDark: 'rgba(91,154,184,0.30)',   glowLight: 'rgba(91,154,184,0.14)' },
-    { value: '3×',   label: 'menos custo',                   sub: 'vs. sistemas convencionais',         color: GREEN, glowDark: 'rgba(122,154,62,0.28)',   glowLight: 'rgba(122,154,62,0.12)' },
-    { value: '100%', label: 'sustentável',                   sub: 'ciclo fechado de reaproveitamento',  color: GOLD,  glowDark: 'rgba(196,166,107,0.28)',  glowLight: 'rgba(196,166,107,0.12)' },
+const metrics = [
+    { value: '90L',  ref: '[1]', label: 'economizados por dia',          sub: 'em média por residência',           color: BLUE,  glowDark: 'rgba(91,154,184,0.30)',   glowLight: 'rgba(91,154,184,0.14)' },
+    { value: '10×',  ref: '[2]', label: 'mais barato',                   sub: 'vs. sistemas comerciais',           color: GREEN, glowDark: 'rgba(122,154,62,0.28)',   glowLight: 'rgba(122,154,62,0.12)' },
+    { value: '100%', ref: '[3]', label: 'sustentável',                   sub: 'ciclo fechado de reaproveitamento',  color: GOLD,  glowDark: 'rgba(196,166,107,0.28)',  glowLight: 'rgba(196,166,107,0.12)' },
   ];
 
   const steps = [
@@ -572,10 +572,17 @@ const teamMembers = [
                   }}
                 >
                   <div
-                    className="font-black mb-1"
+                    className="font-black mb-1 relative inline-block"
                     style={{ fontSize: '2.75rem', lineHeight: 1, color: m.color, fontFamily: "'Poppins', sans-serif" }}
                   >
                     {m.value}
+                    {/* Indicador de referência bibliográfica */}
+                    <span 
+                      className="absolute -top-1 -right-6 text-sm font-medium opacity-60"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    >
+                      {m.ref}
+                    </span>
                   </div>
                   <div className="text-sm mb-0.5" style={{ color: t.text, fontFamily: "'Inter', sans-serif" }}>{m.label}</div>
                   <div className="text-xs" style={{ color: t.textSubtle, fontFamily: "'Inter', sans-serif" }}>{m.sub}</div>
@@ -951,6 +958,57 @@ const teamMembers = [
                 </div>
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+      {/* ════════════════════════════════════════════════════════════════════
+          EMBASAMENTO TÉCNICO E REFERÊNCIAS
+      ════════════════════════════════════════════════════════════════════ */}
+      <section 
+        className="py-12 px-6 lg:px-12" 
+        style={{ 
+          borderTop: `1px solid ${t.divider}`,
+          background: isDark ? 'linear-gradient(to bottom, transparent, rgba(255,255,255,0.01))' : 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.01))'
+        }}
+      >
+        <div className="container mx-auto max-w-5xl">
+          <div className="flex flex-col md:flex-row gap-8 items-start">
+            
+            <div className="md:w-1/3">
+              <h3 className="text-sm font-bold uppercase tracking-widest mb-2" style={{ color: t.text, fontFamily: "'Inter', sans-serif" }}>
+                Embasamento Técnico
+              </h3>
+              <p className="text-xs leading-relaxed" style={{ color: t.textMuted, fontFamily: "'Inter', sans-serif" }}>
+                Os dados apresentados nesta plataforma não são estimativas genéricas. Eles estão fundamentados em literaturas basilares da engenharia ambiental e relatórios oficiais de saneamento do Brasil.
+              </p>
+            </div>
+
+            <div className="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+              {[
+                {
+                  id: '1',
+                  text: 'O cálculo de desperdício domiciliar e a média de água recuperada baseiam-se nas métricas de consumo do chuveiro e pias residenciais estipuladas pela SABESP (2024).',
+                },
+                {
+                  id: '2',
+                  text: 'A viabilidade financeira (custo do filtro físico vs. Mini-ETEs comerciais) tem como base os estudos de economia e uso racional da água do engenheiro Plínio Tomaz (2001).',
+                },
+                {
+                  id: '3',
+                  text: 'A segurança sanitária do tratamento simplificado e o conceito de ciclo fechado atendem às diretrizes do Manual de Conservação e Reúso da Água da Agência Nacional de Águas (ANA, 2019).',
+                }
+              ].map((ref) => (
+                <div key={ref.id} className="flex gap-3">
+                  <span className="text-xs" style={{ color: t.accentBlue, fontWeight: 'bold', fontFamily: "'Inter', sans-serif" }}>
+                    [{ref.id}]
+                  </span>
+                  <p className="text-xs leading-relaxed" style={{ color: t.textSubtle, fontFamily: "'Inter', sans-serif" }}>
+                    {ref.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+
           </div>
         </div>
       </section>
